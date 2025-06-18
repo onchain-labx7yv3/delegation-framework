@@ -14,9 +14,10 @@ import { ModeCode } from "../utils/Types.sol";
  * @dev Only operates in default execution mode
  * @dev Terms format: enforceDecrease (1 byte) + token (20 bytes) + recipient (20 bytes) + expected increase/decrease (32 bytes)
  * @dev Security considerations:
- * - State is shared between enforcers watching the same recipient/token pair
- * - Balance changes are tracked by comparing beforeAll/afterAll balances
- * - Add explaniation
+ * - State is shared between enforcers watching the same recipient/token pair. After transaction execution the state is cleared.
+ * - Balance changes are tracked by comparing beforeAll/afterAll balances.
+ * - If delegate is a EOA and not a deleGator in a situation with multiple delegations a adapter contract can be used to redeem
+ * delegations. An example of this is the SwapMock contract in the test suite.
  */
 contract ERC20TotalBalanceChangeEnforcer is CaveatEnforcer {
     ////////////////////////////// Events //////////////////////////////
